@@ -57,18 +57,18 @@ export const DialogueBox: React.FC<DialogueBoxProps> = ({
 
   // Render character avatar
   const renderAvatar = () => {
-    if (dialogue.portrait === 'marin_sing') {
+    if (dialogue.portrait === 'shio_sing') {
       return (
         <div className="w-14 h-14 rounded-xl bg-amber-100 border-2 border-amber-800/30 flex items-center justify-center text-3xl shadow-inner relative shrink-0">
-          🌺
+          🐚
           <span className="absolute -top-1 -right-1 text-xs">🎶</span>
         </div>
       );
     }
-    if (dialogue.portrait === 'marin_sad') {
+    if (dialogue.portrait === 'shio_sad') {
       return (
         <div className="w-14 h-14 rounded-xl bg-sky-100 border-2 border-amber-800/30 flex items-center justify-center text-3xl shadow-inner relative shrink-0">
-          🌺
+          🐚
           <span className="absolute -top-1 -right-1 text-xs">💧</span>
         </div>
       );
@@ -87,10 +87,10 @@ export const DialogueBox: React.FC<DialogueBoxProps> = ({
         </div>
       );
     }
-    // Default Marin smile
+    // Default Shio smile
     return (
       <div className="w-14 h-14 rounded-xl bg-amber-50 border-2 border-amber-800/30 flex items-center justify-center text-3xl shadow-inner shrink-0">
-        🌺
+        🐚
       </div>
     );
   };

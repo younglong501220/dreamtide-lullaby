@@ -1,4 +1,4 @@
-// Web Audio API Synthesizer for Link's Awakening: Koholint's Lullaby
+// Web Audio API synthesizer for Dreamtide Lullaby (original music)
 
 class SoundEngine {
   private ctx: AudioContext | null = null;
@@ -10,30 +10,29 @@ class SoundEngine {
   private isMusicPlaying: boolean = false;
   private noteIndex: number = 0;
 
-  // Ballad of the Wind Fish motif notes (Hz)
-  // Recreating the poignant melody and warm arpeggio
+  // "Tide Lullaby" — original music-box melody written for this game (Hz)
   private readonly melodyNotes = [
-    // Phrase 1 (D - F# - A - high F# - D - C#)
+    // Phrase 1
+    { f: 440.00, dur: 0.55 }, // A4
     { f: 587.33, dur: 0.55 }, // D5
-    { f: 659.25, dur: 0.55 }, // E5
-    { f: 739.99, dur: 0.55 }, // F#5
-    { f: 880.00, dur: 0.8 },  // A5
-    { f: 739.99, dur: 0.55 }, // F#5
-    { f: 587.33, dur: 0.7 },  // D5
-    // Phrase 2
     { f: 554.37, dur: 0.55 }, // C#5
-    { f: 659.25, dur: 0.55 }, // E5
-    { f: 739.99, dur: 0.55 }, // F#5
-    { f: 554.37, dur: 0.7 },  // C#5
+    { f: 493.88, dur: 0.8 },  // B4
+    { f: 440.00, dur: 0.55 }, // A4
+    { f: 369.99, dur: 0.7 },  // F#4
+    // Phrase 2
+    { f: 392.00, dur: 0.55 }, // G4
     { f: 493.88, dur: 0.55 }, // B4
-    { f: 440.00, dur: 0.9 },  // A4
+    { f: 440.00, dur: 0.55 }, // A4
+    { f: 392.00, dur: 0.7 },  // G4
+    { f: 369.99, dur: 0.55 }, // F#4
+    { f: 329.63, dur: 0.9 },  // E4
     // Phrase 3
-    { f: 493.88, dur: 0.55 }, // B4
-    { f: 587.33, dur: 0.55 }, // D5
-    { f: 739.99, dur: 0.6 },  // F#5
+    { f: 369.99, dur: 0.55 }, // F#4
+    { f: 440.00, dur: 0.55 }, // A4
     { f: 659.25, dur: 0.6 },  // E5
-    { f: 493.88, dur: 0.55 }, // B4
-    { f: 440.00, dur: 1.0 },  // A4
+    { f: 587.33, dur: 0.6 },  // D5
+    { f: 554.37, dur: 0.55 }, // C#5
+    { f: 587.33, dur: 1.0 },  // D5
   ];
 
   // Bass root notes
@@ -178,7 +177,7 @@ class SoundEngine {
     }
   }
 
-  // Start the background Ballad of the Wind Fish music box loop
+  // Start the background "Tide Lullaby" music box loop
   public startLullaby() {
     if (this.isMusicPlaying) return;
     this.isMusicPlaying = true;
@@ -254,8 +253,8 @@ class SoundEngine {
     }
   }
 
-  // Sound Effect: Rupee Pickup (bright high gem ping)
-  public playPickupRupee() {
+  // Sound Effect: Shell Pickup (bright high gem ping)
+  public playPickupShell() {
     if (!this.ctx || !this.masterGain || this.isMuted) return;
     try {
       const t = this.ctx.currentTime;
@@ -306,7 +305,7 @@ class SoundEngine {
     }
   }
 
-  // Sound Effect: Link Hurt / Damage
+  // Sound Effect: Kaito Hurt / Damage
   public playDamage() {
     if (!this.ctx || !this.masterGain || this.isMuted) return;
     try {
@@ -352,19 +351,19 @@ class SoundEngine {
     }
   }
 
-  // Sound Effect: Zelda Item Discovery Fanfare (Siren Instrument Acquired!)
+  // Sound effect: item discovery fanfare (tide shell acquired)
   public playFanfare() {
     if (!this.ctx || !this.masterGain || this.isMuted) return;
     try {
       const t = this.ctx.currentTime;
       // Classic ascending triumphant item fanfare
       const notes = [
-        { f: 523.25, d: 0.14 }, // C5
         { f: 587.33, d: 0.14 }, // D5
+        { f: 739.99, d: 0.14 }, // F#5
         { f: 659.25, d: 0.14 }, // E5
-        { f: 783.99, d: 0.18 }, // G5
-        { f: 880.00, d: 0.22 }, // A5
-        { f: 1046.50, d: 0.8 }, // C6 (sustained)
+        { f: 880.00, d: 0.18 }, // A5
+        { f: 987.77, d: 0.22 }, // B5
+        { f: 1174.66, d: 0.8 }, // D6 (sustained)
       ];
 
       let elapsed = 0;
@@ -472,7 +471,7 @@ class SoundEngine {
     }
   }
 
-  // Awakening of the Wind Fish: Resonant celestial chord + bell chimes
+  // Awakening of the Cloud Whale: resonant chord + bell chimes
   public playEggAwaken() {
     if (!this.ctx || !this.masterGain || this.isMuted) return;
     try {

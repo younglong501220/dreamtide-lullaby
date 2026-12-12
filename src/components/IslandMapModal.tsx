@@ -1,5 +1,5 @@
 import React from 'react';
-import { SirenInstrument, Position } from '../types/game';
+import { TideInstrument, Position } from '../types/game';
 import { X } from 'lucide-react';
 import { WORLD_WIDTH, WORLD_HEIGHT } from '../game/worldData';
 
@@ -7,7 +7,7 @@ interface IslandMapModalProps {
   isOpen: boolean;
   onClose: () => void;
   playerPos: Position;
-  instruments: SirenInstrument[];
+  instruments: TideInstrument[];
 }
 
 export const IslandMapModal: React.FC<IslandMapModalProps> = ({
@@ -29,7 +29,7 @@ export const IslandMapModal: React.FC<IslandMapModalProps> = ({
         <div className="flex justify-between items-center pb-3 border-b-2 border-[#b89569]/40 mb-3">
           <div>
             <h2 className="text-xl font-bold tracking-wide text-[#7d3b1e] flex items-center gap-2">
-              🗺️ 可湖霖島全覽圖 (Koholint Island Map)
+              🗺️ 夢潮島全覽圖 (Dreamtide Island Map)
             </h2>
             <p className="text-xs text-[#876a4b]">夢幻島嶼的各個區域與沉睡樂器分佈</p>
           </div>
@@ -49,20 +49,20 @@ export const IslandMapModal: React.FC<IslandMapModalProps> = ({
             <div className="absolute top-0 left-[25%] right-[25%] h-[32%] bg-[#8d7b68] rounded-b-[40px] flex items-center justify-center border-b-2 border-stone-600/30">
               <div className="text-center">
                 <span className="text-2xl drop-shadow">🥚</span>
-                <p className="text-[10px] font-bold text-stone-100">塔瑪蘭奇山頂 / 風之魚巨蛋</p>
+                <p className="text-[10px] font-bold text-stone-100">積雲山頂 / 雲鯨巨蛋</p>
               </div>
             </div>
 
-            {/* Northwest Mysterious Forest */}
+            {/* Northwest Whispering Woods */}
             <div className="absolute top-[28%] left-0 w-[42%] h-[40%] bg-[#569b32] rounded-r-3xl p-2 border-r border-green-800/30">
               <span className="text-xs text-green-100 font-bold block">迷失之森 🌲</span>
               <p className="text-[9px] text-green-200/90 leading-tight">古木參天的薄霧森林</p>
             </div>
 
-            {/* Center Mabe Village */}
+            {/* Center Seabreeze Village */}
             <div className="absolute top-[48%] left-[28%] w-[44%] h-[32%] bg-[#9bd75b] rounded-2xl p-2 border border-green-700/20 shadow-sm flex flex-col justify-center items-center text-center">
-              <span className="text-xs text-amber-950 font-bold">瑪貝村 🏡</span>
-              <p className="text-[9px] text-amber-900/80">瑪琳的故鄉 · 風車廣場</p>
+              <span className="text-xs text-amber-950 font-bold">海風村 🏡</span>
+              <p className="text-[9px] text-amber-900/80">小汐的故鄉 · 風車廣場</p>
             </div>
 
             {/* East Ancient Ruins & Sand */}
@@ -80,7 +80,7 @@ export const IslandMapModal: React.FC<IslandMapModalProps> = ({
               <span className="text-base pr-2">🌊</span>
             </div>
 
-            {/* Siren Instruments Markers */}
+            {/* Tide Instruments Markers */}
             {instruments.map((inst) => {
               const ix = (inst.x / WORLD_WIDTH) * 100;
               const iy = (inst.y / WORLD_HEIGHT) * 100;
@@ -106,7 +106,7 @@ export const IslandMapModal: React.FC<IslandMapModalProps> = ({
               );
             })}
 
-            {/* Player Marker (Link) */}
+            {/* Player Marker (Kaito) */}
             <div
               style={{ left: `${playerPercentX}%`, top: `${playerPercentY}%` }}
               className="absolute -translate-x-1/2 -translate-y-1/2 z-30 pointer-events-none transition-all duration-300"
@@ -118,7 +118,7 @@ export const IslandMapModal: React.FC<IslandMapModalProps> = ({
                 </span>
               </div>
               <span className="absolute top-full left-1/2 -translate-x-1/2 mt-0.5 px-1 py-0.2 bg-emerald-800 text-emerald-100 text-[8px] font-bold rounded shadow whitespace-nowrap">
-                林克
+                海斗
               </span>
             </div>
           </div>
@@ -128,7 +128,7 @@ export const IslandMapModal: React.FC<IslandMapModalProps> = ({
         <div className="mt-3 flex flex-wrap justify-between items-center text-xs text-[#6e4e2a] px-1 gap-2">
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 border border-white inline-block"></span> 林克所在位置
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 border border-white inline-block"></span> 海斗所在位置
             </span>
             <span className="flex items-center gap-1">
               <span className="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> 樂器已獲得

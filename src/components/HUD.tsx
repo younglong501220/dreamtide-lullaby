@@ -1,12 +1,12 @@
 import React from 'react';
-import { SirenInstrument, WeatherMode } from '../types/game';
+import { TideInstrument, WeatherMode } from '../types/game';
 import { Map, Volume2, VolumeX, HelpCircle, CloudRain, CloudFog, Sun } from 'lucide-react';
 
 interface HUDProps {
   hearts: number;
   maxHearts: number;
-  rupees: number;
-  instruments: SirenInstrument[];
+  shells: number;
+  instruments: TideInstrument[];
   isMuted: boolean;
   weatherMode: WeatherMode;
   onToggleWeather: () => void;
@@ -18,7 +18,7 @@ interface HUDProps {
 export const HUD: React.FC<HUDProps> = ({
   hearts,
   maxHearts,
-  rupees,
+  shells,
   instruments,
   isMuted,
   weatherMode,
@@ -29,7 +29,7 @@ export const HUD: React.FC<HUDProps> = ({
 }) => {
   return (
     <div className="absolute top-3 left-3 right-3 flex justify-between items-start pointer-events-none z-30 select-none">
-      {/* Left side: Hearts & Rupees */}
+      {/* Left side: Hearts & Shells */}
       <div className="flex flex-col gap-2 pointer-events-auto">
         {/* Hearts */}
         <div className="bg-[#241a12]/80 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-amber-500/30 flex items-center gap-1.5 shadow-lg">
@@ -45,21 +45,21 @@ export const HUD: React.FC<HUDProps> = ({
           ))}
         </div>
 
-        {/* Rupees Counter */}
+        {/* Shells Counter */}
         <div className="bg-[#241a12]/80 backdrop-blur-md px-3 py-1 rounded-full border border-amber-500/30 flex items-center gap-2 shadow-lg self-start">
           <span className="text-emerald-400 font-bold text-sm tracking-wider flex items-center gap-1">
             <span className="w-2.5 h-3.5 bg-emerald-400 rounded-sm inline-block shadow-[0_0_8px_#34d399] rotate-45 transform origin-center"></span>
-            <span className="ml-1 text-white font-mono tabular-nums">{rupees}</span>
+            <span className="ml-1 text-white font-mono tabular-nums">{shells}</span>
           </span>
         </div>
       </div>
 
-      {/* Center / Right: Siren Instruments Bar & Quick Controls */}
+      {/* Center / Right: Tide Instruments Bar & Quick Controls */}
       <div className="flex items-center gap-2 pointer-events-auto">
-        {/* Siren Instruments */}
+        {/* Tide Instruments */}
         <div className="bg-[#241a12]/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-amber-500/30 flex items-center gap-3 shadow-lg">
           <span className="text-[11px] text-amber-200/80 font-medium hidden sm:inline">
-            海妖樂器:
+            潮聲樂器:
           </span>
           <div className="flex items-center gap-2">
             {instruments.map((inst) => (
@@ -84,7 +84,7 @@ export const HUD: React.FC<HUDProps> = ({
         {/* Map Button */}
         <button
           onClick={onOpenMap}
-          title="打開可湖霖島地圖"
+          title="打開夢潮島地圖"
           className="bg-[#241a12]/80 hover:bg-[#3d2c1f] backdrop-blur-md p-2 rounded-full border border-amber-500/30 text-amber-200 shadow-lg transition-transform active:scale-90"
         >
           <Map className="w-4 h-4" />

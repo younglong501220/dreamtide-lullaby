@@ -11,7 +11,7 @@ import {
   GameScreen,
   Player,
   Position,
-  SirenInstrument,
+  TideInstrument,
   WeatherMode,
 } from './types/game';
 import {
@@ -21,14 +21,14 @@ import {
   EGG_ALTAR,
   FOREST_BOUNDS,
   INITIAL_INSTRUMENTS,
-  MARIN_INITIAL,
-  TARIN_INITIAL,
+  SHIO_INITIAL,
+  OAR_INITIAL,
 } from './game/worldData';
 import {
   getEggAltarDialogue,
   getInstrumentFoundDialogue,
-  getMarinDialogue,
-  TARIN_DIALOGUE,
+  getShioDialogue,
+  OAR_DIALOGUE,
 } from './game/dialogues';
 import { sound } from './audio/soundEngine';
 import { GameCanvas } from './components/GameCanvas';
@@ -59,12 +59,12 @@ export default function App() {
     stepCycle: 0,
     hearts: 3,
     maxHearts: 3,
-    rupees: 0,
+    shells: 0,
     invincibleTimer: 0,
   });
 
   // World objects
-  const [instruments, setInstruments] = useState<SirenInstrument[]>(INITIAL_INSTRUMENTS);
+  const [instruments, setInstruments] = useState<TideInstrument[]>(INITIAL_INSTRUMENTS);
   const [bushes, setBushes] = useState<Bush[]>(createWorldBushes());
   const [enemies, setEnemies] = useState<Enemy[]>(createWorldEnemies());
   const obstacles = useRef(createWorldObstacles()).current;
@@ -171,19 +171,19 @@ export default function App() {
     sound.startLullaby();
     setScreen('PLAYING');
 
-    // Initial wake-up dialogue with Marin
+    // Initial wake-up dialogue with Shio
     triggerDialogue([
       {
         speaker: '少女的聲音',
-        speakerRole: '可湖霖島的村民',
-        portrait: 'marin_smile',
-        text: '……林克？你醒了嗎？\n太好了，你終於張開眼睛了。',
+        speakerRole: '夢潮島的村民',
+        portrait: 'shio_smile',
+        text: '……海斗？你醒了嗎？\n太好了，你終於張開眼睛了。',
       },
       {
-        speaker: '瑪琳 (Marin)',
+        speaker: '小汐 (Shio)',
         speakerRole: '島上的歌姬',
-        portrait: 'marin_smile',
-        text: '這裡是可湖霖島的瑪貝村。你在海灘上昏迷了很久，快過來跟我聊聊吧！',
+        portrait: 'shio_smile',
+        text: '這裡是夢潮島的海風村。你在海灘上昏迷了很久，快過來跟我聊聊吧！',
       },
     ]);
   };
@@ -203,9 +203,9 @@ export default function App() {
     });
   };
 
-  // Gain Rupees
-  const handleGainRupee = useCallback((amount: number) => {
-    setPlayer((prev) => ({ ...prev, rupees: prev.rupees + amount }));
+  // Gain Shells
+  const handleGainShell = useCallback((amount: number) => {
+    setPlayer((prev) => ({ ...prev, shells: prev.shells + amount }));
   }, []);
 
   // Heal Heart
@@ -242,22 +242,22 @@ export default function App() {
 
     const p = player;
 
-    // Check interaction with Marin
-    const distToMarin = Math.hypot(p.x - MARIN_INITIAL.x, p.y - MARIN_INITIAL.y);
-    if (distToMarin < 50) {
+    // Check interaction with Shio
+    const distToShio = Math.hypot(p.x - SHIO_INITIAL.x, p.y - SHIO_INITIAL.y);
+    if (distToShio < 50) {
       const takenCount = instruments.filter((i) => i.taken).length;
-      triggerDialogue(getMarinDialogue(takenCount));
+      triggerDialogue(getShioDialogue(takenCount));
       return;
     }
 
-    // Check interaction with Tarin
-    const distToTarin = Math.hypot(p.x - TARIN_INITIAL.x, p.y - TARIN_INITIAL.y);
-    if (distToTarin < 48) {
-      triggerDialogue(TARIN_DIALOGUE);
+    // Check interaction with Old Oar
+    const distToOar = Math.hypot(p.x - OAR_INITIAL.x, p.y - OAR_INITIAL.y);
+    if (distToOar < 48) {
+      triggerDialogue(OAR_DIALOGUE);
       return;
     }
 
-    // Check interaction with Siren Shrines
+    // Check interaction with Tide Shrines
     instruments.forEach((shrine) => {
       if (!shrine.taken) {
         const dist = Math.hypot(p.x - shrine.x, p.y - shrine.y);
@@ -280,7 +280,7 @@ export default function App() {
       }
     });
 
-    // Check interaction with Mt. Tamaranch Egg
+    // Check interaction with Mt. Cumulo Egg
     const distToEgg = Math.hypot(p.x - EGG_ALTAR.x, p.y - EGG_ALTAR.y);
     if (distToEgg < 100) {
       const takenCount = instruments.filter((i) => i.taken).length;
@@ -310,7 +310,7 @@ export default function App() {
       stepCycle: 0,
       hearts: 3,
       maxHearts: 3,
-      rupees: 0,
+      shells: 0,
       invincibleTimer: 0,
     });
     setInstruments(INITIAL_INSTRUMENTS.map((inst) => ({ ...inst, taken: false })));
@@ -342,7 +342,7 @@ export default function App() {
           virtualDir={virtualDir}
           weatherMode={weatherMode}
           onActionTriggered={handleActionTriggered}
-          onGainRupee={handleGainRupee}
+          onGainShell={handleGainShell}
           onHealHeart={handleHealHeart}
           onBushCut={handleBushCut}
         />
@@ -352,7 +352,7 @@ export default function App() {
           <HUD
             hearts={player.hearts}
             maxHearts={player.maxHearts}
-            rupees={player.rupees}
+            shells={player.shells}
             instruments={instruments}
             isMuted={isMuted}
             weatherMode={weatherMode}
@@ -386,19 +386,19 @@ export default function App() {
             <div className="max-w-xl animate-in zoom-in-95 duration-500">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-300 text-xs font-semibold mb-4">
                 <Sparkles className="w-3.5 h-3.5" />
-                致敬《薩爾達傳說：織夢島》黏土微縮童話
+                原創黏土微縮童話冒險
               </div>
 
               <h1 className="text-3xl md:text-5xl font-extrabold text-[#fed876] tracking-wider mb-4 drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
-                可湖霖島的搖籃曲
+                夢潮島的搖籃曲
               </h1>
               <h2 className="text-sm md:text-base text-amber-200/90 font-medium mb-6 tracking-widest">
-                KOHOLINT'S LULLABY · BALLAD OF THE WIND FISH
+                DREAMTIDE LULLABY · SONG OF THE CLOUD WHALE
               </h2>
 
               <p className="text-xs md:text-sm text-[#d4c5b3] leading-relaxed mb-8 max-w-lg mx-auto">
                 你因風暴漂流到了這座綠意盎然的小島。<br />
-                村民說，只要在北方山頂的巨蛋前集齊三件海妖樂器，風之魚就會甦醒。<br />
+                村民說，只要在北方山頂的巨蛋前集齊三件潮聲樂器，雲鯨就會甦醒。<br />
                 ……但醒來之後，這個美麗的世界會怎樣呢？
               </p>
 
@@ -423,7 +423,7 @@ export default function App() {
         {screen === 'ENDING' && (
           <EndingSequence
             instruments={instruments}
-            rupees={player.rupees}
+            shells={player.shells}
             bushesCutCount={bushesCutCount}
             playTimeSeconds={playTimeSeconds}
             onRestart={handleRestart}

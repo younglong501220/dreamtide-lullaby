@@ -20,11 +20,11 @@ export interface Player {
   stepCycle: number;
   hearts: number;
   maxHearts: number;
-  rupees: number;
+  shells: number;
   invincibleTimer: number;
 }
 
-export interface SirenInstrument {
+export interface TideInstrument {
   id: number;
   name: string;
   jpName: string;
@@ -61,7 +61,7 @@ export interface DropItem {
   id: number;
   x: number;
   y: number;
-  type: 'heart' | 'rupee';
+  type: 'heart' | 'shell';
   value: number;
   vy: number;
   lifetime: number;
@@ -76,7 +76,7 @@ export interface Enemy {
   w: number;
   h: number;
   hp: number;
-  type: 'octorok' | 'slime';
+  type: 'inksquid' | 'slime';
   vx: number;
   vy: number;
   color: string;
@@ -132,5 +132,5 @@ export interface DialogueLine {
   speaker: string;
   speakerRole?: string;
   text: string;
-  portrait?: 'marin_smile' | 'marin_sing' | 'marin_sad' | 'instrument' | 'egg';
+  portrait?: 'shio_smile' | 'shio_sing' | 'shio_sad' | 'instrument' | 'egg';
 }

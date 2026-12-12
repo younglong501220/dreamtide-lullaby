@@ -1,4 +1,4 @@
-import { Bush, Enemy, Obstacle, SirenInstrument } from '../types/game';
+import { Bush, Enemy, Obstacle, TideInstrument } from '../types/game';
 
 export const WORLD_WIDTH = 2200;
 export const WORLD_HEIGHT = 1600;
@@ -10,11 +10,11 @@ export const FOREST_BOUNDS = {
   maxY: 680,
 };
 
-export const INITIAL_INSTRUMENTS: SirenInstrument[] = [
+export const INITIAL_INSTRUMENTS: TideInstrument[] = [
   {
     id: 0,
-    name: '滿月大提琴',
-    jpName: '満月のチェロ (Full Moon Cello)',
+    name: '月光豎琴',
+    jpName: '月光の竪琴 (Moonlight Harp)',
     icon: '🎻',
     x: 340,
     y: 1260,
@@ -25,20 +25,20 @@ export const INITIAL_INSTRUMENTS: SirenInstrument[] = [
   },
   {
     id: 1,
-    name: '海螺號角',
-    jpName: '巻き貝のホルン (Conch Horn)',
+    name: '漣漪長笛',
+    jpName: '漣の笛 (Ripple Flute)',
     icon: '🐚',
     x: 320,
     y: 420,
     taken: false,
-    region: '迷失之森 (Mysterious Forest)',
+    region: '迷失之森 (Whispering Woods)',
     description: '在迷霧重重的林蔭深處所藏的深海螺角。',
     poeticNote: '「號音吹響，穿透層疊綠葉，指引迷途之靈破除薄霧。」',
   },
   {
     id: 2,
-    name: '海百合之鈴',
-    jpName: '海百合のベル (Sea Lily Bell)',
+    name: '海星風鈴',
+    jpName: '海星の風鈴 (Starfish Chime)',
     icon: '🔔',
     x: 1840,
     y: 780,
@@ -54,26 +54,26 @@ export const EGG_ALTAR = {
   y: 200,
   width: 160,
   height: 140,
-  name: '風之魚神聖巨蛋 (Mt. Tamaranch Egg)',
+  name: '雲鯨神聖巨蛋 (Mt. Cumulo Egg)',
 };
 
-export const MARIN_INITIAL = {
+export const SHIO_INITIAL = {
   x: 740,
   y: 890,
   w: 26,
   h: 28,
-  name: '瑪琳 (Marin)',
+  name: '小汐 (Shio)',
   role: '島上的歌姬',
   facing: 'down' as const,
 };
 
-export const TARIN_INITIAL = {
+export const OAR_INITIAL = {
   x: 520,
   y: 840,
   w: 26,
   h: 28,
-  name: '塔林 (Tarin)',
-  role: '瑪琳的父親',
+  name: '老槳 (Old Oar)',
+  role: '小汐的父親',
   facing: 'right' as const,
 };
 
@@ -87,8 +87,8 @@ export function createWorldObstacles(): Obstacle[] {
   obstacles.push({ x: WORLD_WIDTH - 50, y: 0, w: 50, h: WORLD_HEIGHT, type: 'wall' }); // Right
   obstacles.push({ x: 0, y: WORLD_HEIGHT - 60, w: WORLD_WIDTH, h: 60, type: 'water' }); // Deep sea south
 
-  // Mabe Village Houses (Clay cute diorama cottages)
-  // Marin & Tarin's house
+  // Seabreeze Village Houses (Clay cute diorama cottages)
+  // Shio & Old Oar's house
   obstacles.push({ x: 470, y: 760, w: 100, h: 80, type: 'house', color: '#ffedd5', roofColor: '#ea580c' });
   // Village Shop / Library
   obstacles.push({ x: 670, y: 750, w: 110, h: 80, type: 'house', color: '#fef08a', roofColor: '#dc2626' });
@@ -98,10 +98,10 @@ export function createWorldObstacles(): Obstacle[] {
   obstacles.push({ x: 440, y: 880, w: 20, h: 90, type: 'rock' });
   obstacles.push({ x: 940, y: 880, w: 20, h: 90, type: 'rock' });
 
-  // Mysterious Forest (Northwest) - Dense clay pine trees
+  // Whispering Woods (Northwest) - Dense clay pine trees
   for (let x = 80; x < 650; x += 70) {
     for (let y = 100; y < 650; y += 75) {
-      // Clear a pathway and clearing around Conch Horn shrine (320, 420)
+      // Clear a pathway and clearing around Ripple Flute shrine (320, 420)
       const distToShrine = Math.hypot(x - 320, y - 420);
       const isPath = (x > 250 && x < 390 && y > 520);
       if (distToShrine > 85 && !isPath) {
@@ -110,7 +110,7 @@ export function createWorldObstacles(): Obstacle[] {
     }
   }
 
-  // Mt. Tamaranch Mountain Ridge & Cliffs (North Central: 800 to 1400, y: 60 to 380)
+  // Mt. Cumulo Mountain Ridge & Cliffs (North Central: 800 to 1400, y: 60 to 380)
   obstacles.push({ x: 850, y: 90, w: 500, h: 60, type: 'rock' });
   obstacles.push({ x: 820, y: 150, w: 70, h: 200, type: 'rock' });
   obstacles.push({ x: 1310, y: 150, w: 70, h: 200, type: 'rock' });
@@ -176,7 +176,7 @@ export function createWorldBushes(): Bush[] {
   return bushes;
 }
 
-// Spawn cute enemies (bouncy Octoroks and wiggly Slimes)
+// Spawn cute enemies (bouncy Ink Squids and wiggly Slimes)
 export function createWorldEnemies(): Enemy[] {
   return [
     {
@@ -188,7 +188,7 @@ export function createWorldEnemies(): Enemy[] {
       w: 26,
       h: 26,
       hp: 2,
-      type: 'octorok',
+      type: 'inksquid',
       vx: 0,
       vy: 0,
       color: '#ef4444',
@@ -206,7 +206,7 @@ export function createWorldEnemies(): Enemy[] {
       w: 26,
       h: 26,
       hp: 2,
-      type: 'octorok',
+      type: 'inksquid',
       vx: 0,
       vy: 0,
       color: '#ef4444',

@@ -8,13 +8,13 @@ import {
   Particle,
   Player,
   Position,
-  SirenInstrument,
+  TideInstrument,
   WeatherMode,
 } from '../types/game';
 import {
   EGG_ALTAR,
-  MARIN_INITIAL,
-  TARIN_INITIAL,
+  SHIO_INITIAL,
+  OAR_INITIAL,
   WORLD_HEIGHT,
   WORLD_WIDTH,
 } from '../game/worldData';
@@ -39,7 +39,7 @@ interface RainRipple {
 interface GameCanvasProps {
   player: Player;
   setPlayer: React.Dispatch<React.SetStateAction<Player>>;
-  instruments: SirenInstrument[];
+  instruments: TideInstrument[];
   bushes: Bush[];
   setBushes: React.Dispatch<React.SetStateAction<Bush[]>>;
   enemies: Enemy[];
@@ -49,7 +49,7 @@ interface GameCanvasProps {
   virtualDir: Position;
   weatherMode?: WeatherMode;
   onActionTriggered: () => void;
-  onGainRupee: (amount: number) => void;
+  onGainShell: (amount: number) => void;
   onHealHeart: () => void;
   onBushCut: () => void;
 }
@@ -67,7 +67,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   virtualDir,
   weatherMode = 'rain_and_fog',
   onActionTriggered,
-  onGainRupee,
+  onGainShell,
   onHealHeart,
   onBushCut,
 }) => {
@@ -252,7 +252,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           }
         }
 
-        // Update ambient audio volume based on Link's distance to south beach
+        // Update ambient audio volume based on Kaito's distance to south beach
         sound.updateAmbientPosition(updatedY);
 
         // Environmental sound system: subtle bird chirping when walking in forested areas
@@ -308,14 +308,14 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
                   });
                 }
 
-                // Drop heart or rupee chance (65%)
+                // Drop heart or shell chance (65%)
                 if (Math.random() < 0.65) {
                   const isHeart = Math.random() < 0.35 && p.hearts < p.maxHearts;
                   dropItemsRef.current.push({
                     id: Math.random(),
                     x: b.x,
                     y: b.y,
-                    type: isHeart ? 'heart' : 'rupee',
+                    type: isHeart ? 'heart' : 'shell',
                     value: isHeart ? 1 : Math.random() < 0.2 ? 5 : 1,
                     vy: -3.5,
                     lifetime: 360,
@@ -358,7 +358,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
                   id: Math.random(),
                   x: enemy.x,
                   y: enemy.y,
-                  type: Math.random() < 0.4 ? 'heart' : 'rupee',
+                  type: Math.random() < 0.4 ? 'heart' : 'shell',
                   value: 1,
                   vy: -3.5,
                   lifetime: 360,
@@ -389,7 +389,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           if (moveTimer <= 0) {
             moveTimer = 40 + Math.floor(Math.random() * 50);
             const angle = Math.random() * Math.PI * 2;
-            const spd = e.type === 'octorok' ? 1.4 : 0.9;
+            const spd = e.type === 'inksquid' ? 1.4 : 0.9;
             evx = Math.cos(angle) * spd;
             evy = Math.sin(angle) * spd;
             facing = Math.abs(evx) > Math.abs(evy) ? (evx > 0 ? 'right' : 'left') : (evy > 0 ? 'down' : 'up');
@@ -443,7 +443,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
             cucco.vy = 0;
           }
         }
-        // If Link approaches cucco, panic run!
+        // If Kaito approaches cucco, panic run!
         const distToCucco = Math.hypot(cucco.x - updatedX, cucco.y - updatedY);
         if (distToCucco < 45) {
           cucco.vx = (cucco.x - updatedX) * 0.08;
@@ -468,8 +468,8 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
                 sound.playPickupHeart();
                 onHealHeart();
               } else {
-                sound.playPickupRupee();
-                onGainRupee(item.value);
+                sound.playPickupShell();
+                onGainShell(item.value);
               }
               return null;
             }
@@ -567,7 +567,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       }
       ctx.stroke();
 
-      // Northern Mountain Rock Area (Mt. Tamaranch)
+      // Northern Mountain Rock Area (Mt. Cumulo)
       ctx.fillStyle = '#8c7a68';
       ctx.beginPath();
       ctx.arc(EGG_ALTAR.x, 140, 360, 0, Math.PI * 2);
@@ -579,11 +579,11 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         ctx.fillRect(EGG_ALTAR.x - 70, 270 + s * 18, 140, 12);
       }
 
-      // Northwest Mysterious Forest Floor tint
+      // Northwest Whispering Woods Floor tint
       ctx.fillStyle = 'rgba(40, 85, 20, 0.12)';
       ctx.fillRect(50, 80, 620, 580);
 
-      // Floating spores in Mysterious Forest
+      // Floating spores in Whispering Woods
       for (let i = 0; i < 18; i++) {
         const fx = 80 + ((i * 37 + ticks * 0.4) % 560);
         const fy = 100 + ((i * 53 + Math.sin(ticks * 0.03 + i) * 20) % 520);
@@ -718,7 +718,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         }
       }
 
-      // --- SIREN INSTRUMENT SHRINES ---
+      // --- TIDE INSTRUMENT SHRINES ---
       instrumentsRef.current.forEach((shrine) => {
         // Pedestal base
         ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
@@ -761,14 +761,14 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         }
       });
 
-      // --- MT. TAMARANCH WIND FISH EGG ---
+      // --- MT. CUMULO CLOUD WHALE EGG ---
       // Egg Shadow
       ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
       ctx.beginPath();
       ctx.ellipse(EGG_ALTAR.x, EGG_ALTAR.y + 64, 46, 14, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Giant Clay Egg (Wind Fish Egg)
+      // Giant Clay Egg (Cloud Whale Egg)
       ctx.save();
       ctx.fillStyle = '#fffdfa';
       ctx.beginPath();
@@ -799,67 +799,76 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       }
       ctx.restore();
 
-      // --- TARIN NPC ---
+      // --- OLD OAR (FISHERMAN NPC) ---
       ctx.fillStyle = 'rgba(0, 0, 0, 0.18)';
       ctx.beginPath();
-      ctx.ellipse(TARIN_INITIAL.x, TARIN_INITIAL.y + 12, 11, 5, 0, 0, Math.PI * 2);
+      ctx.ellipse(OAR_INITIAL.x, OAR_INITIAL.y + 12, 11, 5, 0, 0, Math.PI * 2);
       ctx.fill();
-
-      // Tarin body (Red coat)
-      ctx.fillStyle = '#b91c1c';
-      ctx.fillRect(TARIN_INITIAL.x - 8, TARIN_INITIAL.y - 4, 16, 16);
-      // Face
-      ctx.fillStyle = '#fed7aa';
+      // Green fishing vest
+      ctx.fillStyle = '#4d7c0f';
+      ctx.fillRect(OAR_INITIAL.x - 8, OAR_INITIAL.y - 4, 16, 16);
+      ctx.fillStyle = '#fef3c7';
+      ctx.fillRect(OAR_INITIAL.x - 2, OAR_INITIAL.y - 4, 4, 16);
+      // Face + white beard
+      ctx.fillStyle = '#e8b98a';
       ctx.beginPath();
-      ctx.arc(TARIN_INITIAL.x, TARIN_INITIAL.y - 8, 8, 0, Math.PI * 2);
+      ctx.arc(OAR_INITIAL.x, OAR_INITIAL.y - 8, 7, 0, Math.PI * 2);
       ctx.fill();
-      // Mustache
-      ctx.fillStyle = '#451a03';
-      ctx.fillRect(TARIN_INITIAL.x - 6, TARIN_INITIAL.y - 6, 12, 4);
+      ctx.fillStyle = '#f1f5f9';
+      ctx.beginPath();
+      ctx.arc(OAR_INITIAL.x, OAR_INITIAL.y - 3, 5, 0, Math.PI);
+      ctx.fill();
+      // Wide straw hat
+      ctx.fillStyle = '#eab308';
+      ctx.beginPath();
+      ctx.ellipse(OAR_INITIAL.x, OAR_INITIAL.y - 13, 13, 3.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillRect(OAR_INITIAL.x - 6, OAR_INITIAL.y - 19, 12, 6);
 
-      // --- MARIN NPC ---
+      // --- SHIO (SINGER NPC) ---
       ctx.fillStyle = 'rgba(0, 0, 0, 0.18)';
       ctx.beginPath();
-      ctx.ellipse(MARIN_INITIAL.x, MARIN_INITIAL.y + 12, 10, 5, 0, 0, Math.PI * 2);
+      ctx.ellipse(SHIO_INITIAL.x, SHIO_INITIAL.y + 12, 10, 5, 0, 0, Math.PI * 2);
       ctx.fill();
-
-      // Marin's Sky Blue Dress
-      ctx.fillStyle = '#38bdf8';
+      // Yellow raincoat
+      ctx.fillStyle = '#facc15';
       ctx.beginPath();
-      ctx.roundRect(MARIN_INITIAL.x - 8, MARIN_INITIAL.y - 2, 16, 16, [4, 4, 2, 2]);
+      ctx.moveTo(SHIO_INITIAL.x - 6, SHIO_INITIAL.y - 3);
+      ctx.lineTo(SHIO_INITIAL.x + 6, SHIO_INITIAL.y - 3);
+      ctx.lineTo(SHIO_INITIAL.x + 9, SHIO_INITIAL.y + 13);
+      ctx.lineTo(SHIO_INITIAL.x - 9, SHIO_INITIAL.y + 13);
+      ctx.closePath();
       ctx.fill();
-      // White sash
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(MARIN_INITIAL.x - 8, MARIN_INITIAL.y + 4, 16, 3);
-
-      // Head & Auburn Hair
-      ctx.fillStyle = '#c2410c';
-      ctx.beginPath();
-      ctx.arc(MARIN_INITIAL.x - 1, MARIN_INITIAL.y - 10, 9, 0, Math.PI * 2);
-      ctx.fill();
-
+      ctx.fillStyle = '#a16207';
+      ctx.fillRect(SHIO_INITIAL.x - 1, SHIO_INITIAL.y - 2, 2, 14);
       // Face
-      ctx.fillStyle = '#ffedd5';
+      ctx.fillStyle = '#fde2c8';
       ctx.beginPath();
-      ctx.arc(MARIN_INITIAL.x, MARIN_INITIAL.y - 7, 7, 0, Math.PI * 2);
+      ctx.arc(SHIO_INITIAL.x, SHIO_INITIAL.y - 8, 7, 0, Math.PI * 2);
       ctx.fill();
+      // Navy hair with a top bun
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.arc(SHIO_INITIAL.x, SHIO_INITIAL.y - 11, 7, Math.PI, 0);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(SHIO_INITIAL.x, SHIO_INITIAL.y - 19, 4, 0, Math.PI * 2);
+      ctx.fill();
+      // Seashell hairpin
+      ctx.fillStyle = '#fbcfe8';
+      ctx.beginPath();
+      ctx.arc(SHIO_INITIAL.x + 6, SHIO_INITIAL.y - 13, 2.5, Math.PI, 0);
+      ctx.fill();
+      ctx.fillStyle = '#1c1917';
+      ctx.fillRect(SHIO_INITIAL.x - 3, SHIO_INITIAL.y - 9, 2, 2);
+      ctx.fillRect(SHIO_INITIAL.x + 2, SHIO_INITIAL.y - 9, 2, 2);
 
-      // Hibiscus Flower in Hair
-      ctx.fillStyle = '#f43f5e';
-      ctx.beginPath();
-      ctx.arc(MARIN_INITIAL.x + 7, MARIN_INITIAL.y - 12, 4, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#fef08a';
-      ctx.beginPath();
-      ctx.arc(MARIN_INITIAL.x + 7, MARIN_INITIAL.y - 12, 1.5, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Floating musical notes from Marin singing
-      const noteY = MARIN_INITIAL.y - 24 - ((ticks * 0.6) % 36);
+      // Floating musical notes while she sings
+      const noteY = SHIO_INITIAL.y - 24 - ((ticks * 0.6) % 36);
       const noteAlpha = 1 - ((ticks * 0.6) % 36) / 36;
       ctx.font = '12px sans-serif';
       ctx.fillStyle = `rgba(180, 83, 9, ${noteAlpha})`;
-      ctx.fillText(ticks % 60 < 30 ? '♪' : '♫', MARIN_INITIAL.x + 4 + Math.sin(ticks * 0.08) * 6, noteY);
+      ctx.fillText(ticks % 60 < 30 ? '♪' : '♫', SHIO_INITIAL.x + 4 + Math.sin(ticks * 0.08) * 6, noteY);
 
       // --- CUCCO (CHICKEN) ---
       const cucco = cuccoRef.current;
@@ -893,8 +902,8 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         ctx.ellipse(e.x, e.y + 10, 9, 4, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        if (e.type === 'octorok') {
-          // Bouncy Red Octorok
+        if (e.type === 'inksquid') {
+          // Bouncy Red Ink Squid
           const bounce = Math.abs(Math.sin(ticks * 0.15)) * 4;
           ctx.fillStyle = e.isHitTimer > 0 ? '#ffffff' : e.color;
           ctx.beginPath();
@@ -922,7 +931,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         }
       });
 
-      // --- DROP ITEMS (HEARTS & RUPEES) ---
+      // --- DROP ITEMS (HEARTS & SHELLS) ---
       dropItemsRef.current.forEach((item) => {
         // Shadow
         ctx.fillStyle = 'rgba(0, 0, 0, 0.18)';
@@ -935,18 +944,22 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           ctx.textAlign = 'center';
           ctx.fillText('❤️', item.x, item.y + 3);
         } else {
-          // Emerald Rupee
-          ctx.fillStyle = '#10b981';
+          // Shell coin
+          ctx.fillStyle = '#fbcfe8';
           ctx.beginPath();
-          ctx.moveTo(item.x, item.y - 7);
-          ctx.lineTo(item.x + 5, item.y);
-          ctx.lineTo(item.x, item.y + 7);
-          ctx.lineTo(item.x - 5, item.y);
+          ctx.arc(item.x, item.y + 2, 6, Math.PI, 0);
+          ctx.lineTo(item.x + 6, item.y + 3);
+          ctx.lineTo(item.x - 6, item.y + 3);
           ctx.closePath();
           ctx.fill();
-          ctx.strokeStyle = '#6ee7b7';
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
+          ctx.strokeStyle = '#db2777';
+          ctx.lineWidth = 1;
+          for (let k = -4; k <= 4; k += 2) {
+            ctx.beginPath();
+            ctx.moveTo(item.x, item.y + 3);
+            ctx.lineTo(item.x + k, item.y - 3);
+            ctx.stroke();
+          }
         }
       });
 
@@ -960,7 +973,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         ctx.globalAlpha = 1;
       });
 
-      // --- PLAYER LINK ---
+      // --- PLAYER KAITO ---
       // Shadow
       ctx.fillStyle = 'rgba(0, 0, 0, 0.24)';
       ctx.beginPath();
@@ -969,29 +982,47 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
 
       // Flashing if invincible from hit
       if (p.invincibleTimer % 4 < 2) {
-        // Link Green Tunic Body
-        ctx.fillStyle = '#65a30d';
+        // Kaito the castaway (original): striped sailor shirt, navy shorts, short black hair, red bandana
+        ctx.fillStyle = '#f8fafc';
         ctx.beginPath();
-        ctx.roundRect(p.x - 7, p.y - 2, 14, 14, 3);
+        ctx.roundRect(p.x - 7, p.y - 2, 14, 10, 3);
+        ctx.fill();
+        ctx.fillStyle = '#2563eb';
+        ctx.fillRect(p.x - 7, p.y + 1, 14, 2);
+        ctx.fillRect(p.x - 7, p.y + 5, 14, 2);
+        ctx.fillStyle = '#1e3a8a';
+        ctx.fillRect(p.x - 7, p.y + 8, 14, 5);
+
+        // Face
+        ctx.fillStyle = '#f5c9a0';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y - 7, 7, 0, Math.PI * 2);
         ctx.fill();
 
-        // Brown Belt
-        ctx.fillStyle = '#78350f';
-        ctx.fillRect(p.x - 7, p.y + 4, 14, 3);
-
-        // Gold Hair
-        ctx.fillStyle = '#facc15';
+        // Short black hair (spiky top)
+        ctx.fillStyle = '#111827';
         ctx.beginPath();
-        ctx.arc(p.x, p.y - 8, 9, 0, Math.PI * 2);
+        ctx.moveTo(p.x - 8, p.y - 8);
+        ctx.lineTo(p.x - 6, p.y - 15);
+        ctx.lineTo(p.x - 2, p.y - 12);
+        ctx.lineTo(p.x + 1, p.y - 16);
+        ctx.lineTo(p.x + 4, p.y - 12);
+        ctx.lineTo(p.x + 8, p.y - 14);
+        ctx.lineTo(p.x + 8, p.y - 8);
+        ctx.closePath();
         ctx.fill();
+        if (p.facing === 'up') {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y - 7, 7, 0, Math.PI * 2);
+          ctx.fill();
+        }
 
-        // Peach Face
-        ctx.fillStyle = '#ffedd5';
-        ctx.beginPath();
-        ctx.arc(p.x, p.y - 6, 7, 0, Math.PI * 2);
-        ctx.fill();
+        // Red bandana
+        ctx.fillStyle = '#dc2626';
+        ctx.fillRect(p.x - 7, p.y - 11, 14, 2);
+        ctx.fillRect(p.x + (p.facing === 'left' ? 6 : -9), p.y - 11, 3, 5);
 
-        // Cute Black Eyes
+        // Eyes
         ctx.fillStyle = '#1c1917';
         if (p.facing === 'down') {
           ctx.fillRect(p.x - 4, p.y - 7, 2, 3);
@@ -1002,21 +1033,11 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           ctx.fillRect(p.x + 3, p.y - 7, 2, 3);
         }
 
-        // Green Floppy Cap with slight physics tilt
-        ctx.fillStyle = '#4d7c0f';
-        ctx.beginPath();
-        ctx.moveTo(p.x - 8, p.y - 10);
-        ctx.lineTo(p.x + 8, p.y - 10);
-        const capOffset = p.facing === 'left' ? 4 : p.facing === 'right' ? -4 : 0;
-        ctx.lineTo(p.x - 12 + capOffset, p.y - 22);
-        ctx.closePath();
-        ctx.fill();
+        // Driftwood paddle on the back
+        ctx.fillStyle = '#a16207';
+        ctx.fillRect(p.x + (p.facing === 'left' ? 6 : -9), p.y - 2, 3, 12);
 
-        // Wooden Shield held on side
-        ctx.fillStyle = '#b45309';
-        ctx.fillRect(p.x + (p.facing === 'left' ? 7 : -10), p.y, 4, 8);
-
-        // Sword Swing Slash Animation
+        // Paddle swing slash animation
         if (p.isAttacking) {
           ctx.strokeStyle = '#f8fafc';
           ctx.lineWidth = 4;
@@ -1096,7 +1117,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         );
         ctx.fill();
 
-        // 3. Volumetric Mysterious Forest Mist (Screen-space projection)
+        // 3. Volumetric Whispering Woods Mist (Screen-space projection)
         const forestScreenX = 60 - camX;
         const forestScreenY = 80 - camY;
         if (
@@ -1213,7 +1234,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     obstacles,
     onActionTriggered,
     onBushCut,
-    onGainRupee,
+    onGainShell,
     onHealHeart,
     setBushes,
     setEnemies,
