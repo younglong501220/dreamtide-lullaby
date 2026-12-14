@@ -1,6 +1,0 @@
-{
-  "name": "Dreamtide's Lullaby - Kaito's Awakening",
-  "description": "An original clay-diorama web adventure. Explore Dreamtide Isle, talk with Shio, collect the three Tide Shells and play the lullaby that wakes the Cloud Whale.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
